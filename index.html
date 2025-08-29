@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tec-Lanche</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f0;
+            color: #333;
+        }
+
+        .header-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x400/39292b/e1b306?text=TEC-LANCHE+Header') center center/cover no-repeat;
+        }
+
+        .cta-button {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -45%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        /* Carousel styles */
+        .carousel-item {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 768px) {
+            .carousel-item {
+                min-width: 50%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .carousel-item {
+                min-width: 33.333%;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-[#F8F4E3]">
+    <!-- Modal para mensagens personalizadas -->
+    <div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="modal-content bg-white p-6 rounded-xl card-shadow max-w-sm w-full relative">
+            <h3 id="modalTitle" class="text-xl font-bold mb-4"></h3>
+            <p id="modalMessage" class="mb-6"></p>
+            <button id="modalCloseButton" class="w-full bg-[#E5734B] text-white py-2 rounded-lg font-bold hover:bg-[#D96B40] transition">OK</button>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header-bg text-white py-6 md:py-8 sticky top-0 z-40">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between px-4">
+            <!-- Logo -->
+            <div class="mb-4 md:mb-0">
+                <a href="#home">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHBhdGggZD0iTTEwMCAwQzQ0Ljg3IDAgMCA0NC44NyAwIDEwMHM0NC44NyAxMDAgMTAwIDEwMCAxMDAtNDQuODcgMTAwLTEwMFMxNTUuMTMgMCAxMDAgMHptMCA1MC4yN2MtMjcuMjggMC00OS40NCAyMi4xNi00OS40NCA0OS40NHMyMi4xNiA0OS40NCA0OS40NCA0OS40NCA0OS40NC0yMi4xNiA0OS40NC00OS40NC0yMi4xNi00OS40NC00OS40NC00OS40NHptMCA4MC42OWwtMjEuNjYtMjEuNjcgMS44NC0xLjgyIDExLjc1LTIzLjM1LTEuODQtMS44MyA3LjcyLTEuOTYgMTMuOTYgMjcuNTcgMi44MS0yLjk0eiIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTA0LjkyIDY4LjIzYy02LjIxLTMuNzYtMTMuNjItNC41Ni0yMC4zNS0yLjUzLTcuNjUgMi4zLTEzLjU0IDguMDctMTYuMTggMTUuNTUtMi42NCA3LjQ4LTEuMDcgMTYuMzYgNC4zNSAyMi41MSAyLjM2IDIuNjUgMi42MiA2LjUxIDAuNjMgOS41OC0uNzYgMS4xMy0yLjQxIDEuNzQtMy43OCAxLjU5LTQuMTEtLjQzLTguODEtMS4yMi0xMi42NC0zLjgxLTYuNzctNC40OC0xMi4wNS0xMS41Mi0xNC40MS0xOS4yMi0yLjM3LTcuNy0xLjIyLTE2LjY3IDQuNTktMjMuNjh2LS4yMmMtLjMxLS41NS0uNDktMS4wNy0wLjUyLTEuNjRhNC4yNyA0LjI3IDAgwMC0wLjI4LTEuNzgtNC45NyA0Ljk3IDAgwMC0wLjM5LTIuMmMtMC4xMS0wLjQ4LTAuMi0wLjk4LTAuMjctMS40OHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSIjZjAwIi8+PHBhdGggZD0iTTc4Ljg3IDgzLjMyYy0yLjY5IDMuNzItNC4wNyA4LjE2LTMuNjYgMTIuNy4wNy42Ni4wOCAxLjMxLjA4IDEuOTgtLjE0IDUuMTcgMS4yMSA5LjUyIDQuMjUgMTMuMzEgMy44MyA0LjY0IDkuNzQgNy40NiAxNi4zNCA3LjQ2IDIuMzEgMCA0LjU4LS40OCA2LjY2LTEuNDJjMi4xOC0wLjk0IDQuMjItMi40NCA2LjAzLTQuNCA3LjE1LTcuNzcgMTEuODEtMTguODggMTEuODEtMzAuMiAwLTIuODctMC40NS01LjY2LTEuMy04LjR6IiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iNSIgZmlsbD0iI2ZmMCIvPjwvc3ZnPg==" class="h-16 w-auto" alt="Tec-Lanche Logo"></a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuButton" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav id="navMenu" class="hidden md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 mt-4 md:mt-0">
+                <a href="#home" class="hover:text-[#F1C40F] transition duration-300">Home</a>
+                <a href="#menu" class="hover:text-[#F1C40F] transition duration-300">Cardápio</a>
+                <a href="#promotions" class="hover:text-[#F1C40F] transition duration-300">Promoções</a>
+                <a href="#about" class="hover:text-[#F1C40D] transition duration-300">Sobre Nós</a>
+                <a href="#contact" class="hover:text-[#F1C40F] transition duration-300">Contato</a>
+                <button id="cartButton" class="relative bg-[#E5734B] text-white py-2 px-6 rounded-full font-bold cta-button">
+                    <svg class="w-6 h-6 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.77.707 1.77H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Carrinho (<span id="cartCount">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Hero/Promotions Section -->
+        <section id="home" class="py-12 md:py-24 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-[#E5734B] mb-4">Os melhores lanches da cidade!</h2>
+            <p class="text-lg text-gray-700 max-w-2xl mx-auto mb-8">Sabores inesquecíveis, feitos com ingredientes frescos e com muito carinho. Peça online e receba em casa!</p>
+            <a href="#menu" class="bg-[#F1C40F] text-[#4A2D0D] font-bold py-3 px-8 rounded-full shadow-lg hover:bg-[#E5B60F] transition cta-button">Ver Cardápio</a>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-12 md:py-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nosso Cardápio</h2>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-8">
+                <button class="filter-button bg-[#E5734B] text-white py-2 px-4 rounded-full font-semibold mb-2" data-filter="all">Todos</button>
+                <button class="filter-button bg-gray-200 text-gray-800 py-2 px-4 rounded-full font-semibold mb-2 hover:bg-gray-300 transition" data-filter="snack">Lanches</button>
+                <button class="filter-button bg-gray-200 text-gray-800 py-2 px-4 rounded-full font-semibold mb-2 hover:bg-gray-300 transition" data-filter="drinks">Bebidas</button>
+                <button class="filter-button bg-gray-200 text-gray-800 py-2 px-4 rounded-full font-semibold mb-2 hover:bg-gray-300 transition" data-filter="desserts">Sobremesas</button>
+                <button class="filter-button bg-gray-200 text-gray-800 py-2 px-4 rounded-full font-semibold mb-2 hover:bg-gray-300 transition" data-filter="combos">Combos</button>
+            </div>
+
+            <!-- Menu Grid with Carousel for Snacks -->
+            <div id="snacksSection" class="relative py-12 md:py-24">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nossos Lanches</h2>
+                <div id="snacksCarousel" class="overflow-hidden">
+                    <div id="menuGrid" class="flex transition-transform duration-300 ease-in-out">
+                        <!-- Snack items will be populated by JavaScript -->
+                    </div>
+                </div>
+                <button id="prevSnack" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full z-10">
+                    &#10094;
+                </button>
+                <button id="nextSnack" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full z-10">
+                    &#10095;
+                </button>
+            </div>
+
+            <!-- New Sections -->
+            <div id="drinksSection" class="py-12 md:py-24">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nossas Bebidas</h2>
+                <div id="drinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Drinks will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div id="dessertsSection" class="py-12 md:py-24">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nossas Sobremesas</h2>
+                <div id="dessertsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Desserts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div id="combosSection" class="py-12 md:py-24">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nossos Combos</h2>
+                <div id="combosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Combos will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-12 md:py-24 bg-[#FFF6E9] rounded-xl card-shadow px-6 md:px-12">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Nossa História</h2>
+            <p class="text-lg text-gray-700 mb-4 text-center max-w-3xl mx-auto">
+                O Tec-Lanche nasceu do sonho de uma família em Angatuba, SP, de levar o sabor autêntico e a qualidade do fast food para a nossa comunidade. Começamos com uma pequena lanchonete, investindo em ingredientes frescos e receitas que combinam o clássico com um toque de inovação.
+            </p>
+            <p class="text-lg text-gray-700 mb-4 text-center max-w-3xl mx-auto">
+                Hoje, continuamos com a mesma paixão, oferecendo um cardápio diversificado que atende a todos os gostos e necessidades, de veganos a alérgicos. Nossa missão é clara: proporcionar uma experiência deliciosa e segura para todos. Venha fazer parte da nossa história!
+            </p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-12 md:py-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-[#E5734B] mb-8">Fale Conosco</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-12">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-[#E5734B] mb-2">Localização</h3>
+                    <p class="text-lg text-gray-700">Rua da Lanchonete, 123</p>
+                    <p class="text-lg text-gray-700">Angatuba, SP</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-[#E5734B] mb-2">Telefone</h3>
+                    <p class="text-lg text-gray-700">(15) 99876-5432</p>
+                </div>
+                <div class="text-center">
+                    <h3 class="text-2xl mb-2 font-bold text-[#E5734B] mb-2">Horário de Funcionamento</h3>
+                    <p class="text-lg text-gray-700">Terça a Domingo: 18h - 23h</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Modal functions
+        const showModal = (title, message) => {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modal').classList.remove('hidden');
+        };
+
+        const hideModal = () => {
+            document.getElementById('modal').classList.add('hidden');
+        };
+
+        document.getElementById('modalCloseButton').addEventListener('click', hideModal);
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            navMenu.classList.toggle('hidden');
+            navMenu.classList.toggle('flex');
+            navMenu.classList.toggle('absolute');
+            navMenu.classList.toggle('top-full');
+            navMenu.classList.toggle('left-0');
+            navMenu.classList.toggle('w-full');
+            navMenu.classList.toggle('bg-gray-800');
+            navMenu.classList.toggle('flex-col');
+        });
+
+        // Cart and Menu logic
+        let cart = {};
+        const cartButton = document.getElementById('cartButton');
+        const cartCount = document.getElementById('cartCount');
+        const menuGrid = document.getElementById('menuGrid');
+        const filterButtons = document.querySelectorAll('.filter-button');
+
+        const menuItems = [
+            { id: 1, name: "Burger Clássico", price: 19.90, description: "Pão de gergelim, hambúrguer de carne, queijo, alface, tomate e molho especial.", image: "/home/ubuntu/upload/search_images/ucXcdmSJ4eYD.jpg", category: "snack", allergies: [] },
+            { id: 2, name: "Hot Dog do Chef", price: 15.50, description: "Pão, salsicha, purê de batata, milho, vinagrete e batata palha.", image: "/home/ubuntu/upload/search_images/3byU87nRu3tc.jpg", category: "snack", allergies: [] },
+            { id: 3, name: "Burger de Soja", price: 22.90, description: "Pão, hambúrguer de soja, alface, tomate e maionese vegana. Sem produtos de origem animal.", image: "/home/ubuntu/upload/search_images/NlKfh2SRuqem.webp", category: "snack", allergies: ["Não contém produtos de origem animal"] },
+            { id: 4, name: "Veggie Burger de Grão de Bico", price: 21.90, description: "Pão integral, hambúrguer de grão de bico, queijo branco, alface, tomate e molho pesto.", image: "/home/ubuntu/upload/search_images/M3ZRrFzAU2TD.jpg", category: "snack", allergies: [] },
+            { id: 5, name: "Hambúrguer sem Glúten", price: 24.90, description: "Pão sem glúten, hambúrguer de carne, queijo, alface, tomate e molho. Feito sem glúten.", image: "/home/ubuntu/upload/search_images/7hVI62glxmC5.jpg", category: "snack", allergies: ["Sem Glúten"] },
+            { id: 6, name: "Burger de Frango", price: 18.50, description: "Pão de brioche, filé de frango empanado, alface, tomate e queijo.", image: "/home/ubuntu/upload/search_images/Dk85bS4V0Jc5.webp", category: "snack", allergies: [] },
+            { id: 7, name: "Lanche sem Lactose", price: 23.90, description: "Pão, hambúrguer de carne, queijo sem lactose, alface e tomate. Sem lactose.", image: "/home/ubuntu/upload/search_images/PufCkAur1TZ6.jpg", category: "snack", allergies: ["Sem Lactose"] },
+            { id: 8, name: "Salada de Batata com Hambúrguer de Tofu", price: 17.90, description: "Batatas, tofu, maionese vegana, ervas finas, vegetais frescos. Sem produtos de origem animal.", image: "/home/ubuntu/upload/search_images/9Ji2ToARY7cS.jpg", category: "snack", allergies: ["Não contém produtos de origem animal"] },
+            { id: 9, name: "Combo Família", price: 69.90, description: "2 burgers clássicos, 2 batatas fritas grandes e 4 refrigerantes.", image: "/home/ubuntu/upload/search_images/AudF6VCZvwYB.jpg", category: "combos", allergies: [] },
+            { id: 10, name: "Combo Solteiro", price: 29.90, description: "1 burger clássico, 1 batata frita média e 1 refrigerante.", image: "/home/ubuntu/upload/search_images/LNgEInyeviPw.jpg", category: "combos", allergies: [] },
+            { id: 11, name: "Coca-Cola", price: 5.00, description: "Refrigerante 350ml.", image: "/home/ubuntu/upload/search_images/lNlpz8eA0MOz.webp", category: "drinks", allergies: [] },
+            { id: 12, name: "Suco de Laranja", price: 6.50, description: "Suco natural de laranja.", image: "/home/ubuntu/upload/search_images/L8DcxNpHxUQs.jpg", category: "drinks", allergies: [] },
+            { id: 13, name: "Batata Frita", price: 9.90, description: "Batata frita crocante e sequinha.", image: "https://placehold.co/400x300/E5734B/F8F4E3?text=Batata", category: "sides", allergies: [] },
+            { id: 14, name: "Onion Rings", price: 11.90, description: "Anéis de cebola empanados e fritos.", image: "https://placehold.co/400x300/F1C40F/4A2D0D?text=Onion+Rings", category: "sides", allergies: [] },
+            { id: 15, name: "Casquinha de Sorvete", price: 4.50, description: "Sorvete de baunilha em uma casquinha crocante.", image: "/home/ubuntu/upload/search_images/P4dVLnXVx2ja.jpg", category: "desserts", allergies: ["Lactose"] },
+            { id: 16, name: "Sundae de Chocolate", price: 8.00, description: "Sorvete com calda de chocolate e amendoim triturado.", image: "/home/ubuntu/upload/search_images/x8yCzcBVdhFS.jpg", category: "desserts", allergies: ["Lactose", "Amendoim"] }
+        ];
+
+        const displayMenuItems = (category) => {
+            menuGrid.innerHTML = '';
+            const filteredItems = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+
+            filteredItems.forEach(item => {
+                const menuItemDiv = document.createElement('div');
+                menuItemDiv.classList.add('bg-white', 'rounded-xl', 'card-shadow', 'overflow-hidden', 'text-center', 'p-4', 'carousel-item');
+                menuItemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-bold text-[#E5734B] mb-2">${item.name}</h3>
+                    <p class="text-gray-700 mb-4">${item.description}</p>
+                    <p class="text-2xl font-bold text-[#4A2D0D] mb-4">R$ ${item.price.toFixed(2)}</p>
+                    <button class="add-to-cart-button bg-[#F1C40F] text-[#4A2D0D] py-2 px-6 rounded-full font-bold hover:bg-[#E5B60F] transition" data-id="${item.id}">Adicionar ao Carrinho</button>
+                `;
+                menuGrid.appendChild(menuItemDiv);
+            });
+
+            // Populate specific sections
+            populateSection('drinksGrid', menuItems.filter(item => item.category === 'drinks'));
+            populateSection('dessertsGrid', menuItems.filter(item => item.category === 'desserts'));
+            populateSection('combosGrid', menuItems.filter(item => item.category === 'combos'));
+
+            // Initialize carousel for snacks
+            if (category === 'snack' || category === 'all') {
+                initializeCarousel();
+            }
+        };
+
+        const populateSection = (gridId, items) => {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = '';
+            items.forEach(item => {
+                const menuItemDiv = document.createElement('div');
+                menuItemDiv.classList.add('bg-white', 'rounded-xl', 'card-shadow', 'overflow-hidden', 'text-center', 'p-4');
+                menuItemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-bold text-[#E5734B] mb-2">${item.name}</h3>
+                    <p class="text-gray-700 mb-4">${item.description}</p>
+                    <p class="text-2xl font-bold text-[#4A2D0D] mb-4">R$ ${item.price.toFixed(2)}</p>
+                    <button class="add-to-cart-button bg-[#F1C40F] text-[#4A2D0D] py-2 px-6 rounded-full font-bold hover:bg-[#E5B60F] transition" data-id="${item.id}">Adicionar ao Carrinho</button>
+                `;
+                grid.appendChild(menuItemDiv);
+            });
+        };
+
+        // Carousel logic
+        let currentIndex = 0;
+        const initializeCarousel = () => {
+            const snackItems = menuItems.filter(item => item.category === 'snack');
+            const totalSnacks = snackItems.length;
+            const carouselInner = document.getElementById('menuGrid');
+            const prevButton = document.getElementById('prevSnack');
+            const nextButton = document.getElementById('nextSnack');
+
+            if (totalSnacks === 0) return;
+
+            const updateCarousel = () => {
+                const itemWidth = carouselInner.children[0].offsetWidth;
+                carouselInner.style.transform = `translateX(${-currentIndex * itemWidth}px)`;
+            };
+
+            prevButton.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalSnacks) % totalSnacks;
+                updateCarousel();
+            });
+
+            nextButton.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalSnacks;
+                updateCarousel();
+            });
+
+            window.addEventListener('resize', updateCarousel);
+            updateCarousel(); // Initial positioning
+        };
+
+        // Add to cart functionality
+        document.addEventListener('click', (event) => {
+            if (event.target.classList.contains('add-to-cart-button')) {
+                const itemId = parseInt(event.target.dataset.id);
+                const item = menuItems.find(i => i.id === itemId);
+                if (item) {
+                    if (cart[itemId]) {
+                        cart[itemId].quantity++;
+                    } else {
+                        cart[itemId] = { ...item, quantity: 1 };
+                    }
+                    updateCartCount();
+                    showModal('Item Adicionado', `${item.name} foi adicionado ao seu carrinho.`);
+                }
+            }
+        });
+
+        const updateCartCount = () => {
+            const totalItems = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        };
+
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('bg-[#E5734B]', 'text-white'));
+                filterButtons.forEach(btn => btn.classList.add('bg-gray-200', 'text-gray-800'));
+                button.classList.remove('bg-gray-200', 'text-gray-800');
+                button.classList.add('bg-[#E5734B]', 'text-white');
+                displayMenuItems(button.dataset.filter);
+            });
+        });
+
+        // Initial display
+        displayMenuItems('all');
+    </script>
+</body>
+
+</html>
